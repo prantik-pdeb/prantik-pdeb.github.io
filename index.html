@@ -1,74 +1,208 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prantik Deb</title>
-<meta name="description" content="Prantik Deb">
-<style>
-body{max-width:760px;margin:0 auto;padding:40px 20px;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color:#222;background:#fff}
-a{color:#1772d0;text-decoration:none}
-a:hover{color:#f09228}
-h1{font-size:30px;font-weight:normal;margin:0 0 12px}
-h2{font-size:19px;font-weight:normal;margin:36px 0 12px}
-p{margin:0 0 12px}
-.top{display:flex;gap:30px;align-items:flex-start}
-.top > div:first-child{flex:1}
-/* Photo: --zoom 1 = whole image; --x / --y = where the zoom centres */
-.photo{width:200px;height:200px;border-radius:50%;overflow:hidden;flex:none;
-  --zoom:1.1;--x:43%;--y:15%}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;
-  transform:scale(var(--zoom));transform-origin:var(--x) var(--y)}
-.links{margin-top:16px}
-.pub{margin-bottom:16px}
-.pub .title{font-weight:bold}
-@media (max-width:600px){.top{flex-direction:column-reverse;align-items:center}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Prantik Deb — research in multimodal AI, visual grounding, and medical imaging.">
+  <meta property="og:title" content="Prantik Deb">
+  <meta property="og:description" content="Research in multimodal AI, visual grounding, and medical imaging.">
+  <meta property="og:type" content="website">
+  <title>Prantik Deb</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20252b;
+      --muted: #65707c;
+      --accent: #1769aa;
+      --accent-hover: #b65b20;
+      --rule: #e8ebee;
+      --soft: #f7f9fb;
+      --page: 860px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      max-width: var(--page);
+      margin: 0 auto;
+      padding: 54px 34px 42px;
+      background: #fff;
+      color: var(--ink);
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: color .18s ease; }
+    a:hover, a:focus-visible { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 184px;
+      gap: 42px;
+      align-items: start;
+    }
+    h1 {
+      margin: 0 0 16px;
+      color: #171b20;
+      font-size: clamp(32px, 5vw, 39px);
+      line-height: 1.12;
+      letter-spacing: -1.25px;
+      font-weight: 500;
+    }
+    .intro p { margin: 0 0 14px; }
+
+    /* Photo: --zoom 1 = whole image; --x / --y = where the zoom centres */
+    .photo {
+      width: 184px;
+      height: 184px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--soft);
+      border: 1px solid #edf0f2;
+      --zoom: 1.08;
+      --x: 43%;
+      --y: 15%;
+    }
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(var(--zoom));
+      transform-origin: var(--x) var(--y);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 0;
+      margin-top: 21px;
+      font-size: 14px;
+    }
+    .social-links a { white-space: nowrap; }
+    .social-links a + a::before {
+      content: "/";
+      display: inline-block;
+      margin: 0 11px;
+      color: #c1c6cb;
+    }
+
+    section { margin-top: 56px; }
+    h2 {
+      margin: 0 0 17px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+      color: #242a30;
+      font-size: 19px;
+      font-weight: 500;
+      letter-spacing: -.2px;
+    }
+
+    .publication {
+      padding: 0 0 19px;
+      margin: 0 0 18px;
+      border-bottom: 1px solid #f0f2f4;
+    }
+    .publication:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+    .pub-title { margin: 0; font-size: 15.5px; line-height: 1.5; font-weight: 600; }
+    .authors { margin: 3px 0 0; color: #505a64; font-size: 14px; line-height: 1.6; }
+    .venue { margin: 2px 0 0; color: var(--muted); font-size: 14px; font-style: italic; }
+    .pub-link { font-style: normal; }
+
+    .footer {
+      margin-top: 58px;
+      padding-top: 17px;
+      border-top: 1px solid var(--rule);
+      color: #89919a;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 34px 22px 30px; font-size: 15px; }
+      .hero { grid-template-columns: 1fr; gap: 22px; }
+      .photo { grid-row: 1; width: 138px; height: 138px; }
+      h1 { font-size: 34px; }
+      section { margin-top: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      a { transition: none; }
+    }
+  </style>
 </head>
 <body>
+  <header class="hero">
+    <div class="intro">
+      <h1>Prantik Deb</h1>
+      <p>
+        I recently completed an MS by Research in Computer Science at
+        <a href="https://www.iiit.ac.in/" target="_blank" rel="noopener noreferrer">IIIT Hyderabad</a>,
+        where I worked with
+        <a href="https://bccl.iiit.ac.in/bapi_raju.html" target="_blank" rel="noopener noreferrer">Raju S. Bapi</a>
+        and
+        <a href="https://profiles.ucl.ac.uk/90165-tapabrata-rohan-chakraborty" target="_blank" rel="noopener noreferrer">Tapabrata Chakraborty</a> (UCL).
+      </p>
+      <p>
+        With radiologists at NIMS Hospital, Hyderabad, I led the development of a manually
+        annotated chest X-ray dataset for grounded radiology report generation, from the
+        initial idea and dataset design through annotation. I also contributed to a chest
+        X-ray foundation model built on this dataset.
+      </p>
+      <p>
+        My research interests are multimodal foundation models, visual grounding, and
+        mechanistic interpretability, with a focus on medical imaging.
+      </p>
+      <nav class="social-links" aria-label="Professional links">
+        <a href="mailto:prantikdebpd@gmail.com">Email</a>
+        <a href="cv.pdf">CV</a>
+        <a href="https://scholar.google.com/citations?hl=en&amp;user=3afSp28AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://github.com/prantik-pdeb" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/prantik-deb-759948b9/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://x.com/prantikDebAI" target="_blank" rel="noopener noreferrer">X</a>
+      </nav>
+    </div>
+    <div class="photo">
+      <img src="photo.jpeg" alt="Prantik Deb" onerror="this.closest('.photo').hidden = true">
+    </div>
+  </header>
 
-<div class="top">
-  <div>
-    <h1>Prantik Deb</h1>
-        <p>I recently completed an MS by Research in Computer Science at IIIT Hyderabad, advised by <a href="https://bccl.iiit.ac.in/bapi_raju.html">Raju S. Bapi</a> and <a href="https://profiles.ucl.ac.uk/90165-tapabrata-rohan-chakraborty">Tapabrata Chakraborty</a> (UCL).</p>
-    <p>Working with radiologists at NIMS Hospital, Hyderabad, I led the development of a manually annotated chest X-ray dataset for grounded radiology report generation, which we aim to grow into the largest of its kind, and contributed to a chest X-ray foundation model built on it.</p>
-    <p>My research interests are vision-language models, visual grounding, and mechanistic interpretability, with a focus on medical imaging.</p>
-      <a href="mailto:prantikdebpd@gmail.com">Email</a> &nbsp;/&nbsp;
-      <a href="cv.pdf">CV</a> &nbsp;/&nbsp;
-      <a href="https://scholar.google.com/citations?hl=en&amp;user=3afSp28AAAAJ">Scholar</a> &nbsp;/&nbsp;
-      <a href="https://github.com/prantik-pdeb">GitHub</a> &nbsp;/&nbsp;
-      <a href="https://www.linkedin.com/in/prantik-deb-759948b9/">LinkedIn</a> &nbsp;/&nbsp;
-      <a href="https://x.com/prantikDebAI">X</a>
-    </p>
-  </div>
-  <div class="photo"><img src="photo.jpeg" alt="Prantik Deb" onerror="this.parentNode.style.display='none'"></div>
-</div>
+  <main>
+    <section id="publications">
+      <h2>Publications</h2>
 
-<h2>Publications</h2>
+      <article class="publication">
+        <h3 class="pub-title">Uncertainty Quantification Using Radiologist Hedging for Epistemic Caution in AI-Based Clinical Report Generation</h3>
+        <p class="authors">S. Gupta, A. Chaparala, <strong>P. Deb</strong>, K. Dadi, T. Rajani, N. Ramakrishna, A. Kapoor, R. S. Bapi, T. Chakraborti</p>
+        <p class="venue">Under review, ISBI 2027</p>
+      </article>
 
-<div class="pub">
-  <span class="title">Uncertainty Quantification Using Radiologist Hedging for Epistemic Caution in AI-Based Clinical Report Generation</span><br>
-  S. Gupta, A. Chaparala, <b>P. Deb</b>, K. Dadi, T. Rajani, N. Ramakrishna, A. Kapoor, R. S. Bapi, T. Chakraborti<br>
-  <em>Under review, ISBI 2027</em>
-</div>
+      <article class="publication">
+        <h3 class="pub-title">AdaLoRA-QAT: Adaptive Low-Rank and Quantization-Aware Segmentation</h3>
+        <p class="authors"><strong>P. Deb</strong>, S. Dhondy, N. Ramakrishna, A. Kapoor, R. S. Bapi, T. Chakraborti</p>
+        <p class="venue">ISBI 2026 (Oral) <span class="pub-link">&nbsp;/&nbsp; <a href="https://arxiv.org/abs/2604.01167" target="_blank" rel="noopener noreferrer">arXiv</a></span></p>
+      </article>
 
-<div class="pub">
-  <span class="title">AdaLoRA-QAT: Adaptive Low-Rank and Quantization-Aware Segmentation</span><br>
-  <b>P. Deb</b>, S. Dhondy, N. Ramakrishna, A. Kapoor, R. S. Bapi, T. Chakraborti<br>
-  <em>ISBI 2026 (Oral)</em> &nbsp;/&nbsp; <a href="https://arxiv.org/abs/2604.01167">arXiv</a>
-</div>
+      <article class="publication">
+        <h3 class="pub-title">Adapting Vision-Language Models for Hindi OCR</h3>
+        <p class="authors">S. Bhattacharyya, S. Ghosh, <strong>P. Deb</strong>, A. Mondal, C. V. Jawahar</p>
+        <p class="venue">ICDAR 2025</p>
+      </article>
 
-<div class="pub">
-  <span class="title">Adapting Vision-Language Models for Hindi OCR</span><br>
-  S. Bhattacharyya, S. Ghosh, <b>P. Deb</b>, A. Mondal, C. V. Jawahar<br>
-  <em>ICDAR 2025</em>
-</div>
+      <article class="publication">
+        <h3 class="pub-title">BeSt-LeS: Benchmarking Stroke Lesion Segmentation using Deep Supervision</h3>
+        <p class="authors"><strong>P. Deb</strong>, L. Bharadwaj Baru, K. Dadi, R. S. Bapi</p>
+        <p class="venue">BrainLes 2023, MICCAI Workshop <span class="pub-link">&nbsp;/&nbsp; <a href="https://doi.org/10.1007/978-3-031-55529-7_6" target="_blank" rel="noopener noreferrer">Paper</a></span></p>
+      </article>
+    </section>
+  </main>
 
-<div class="pub">
-  <span class="title">BeSt-LeS: Benchmarking Stroke Lesion Segmentation using Deep Supervision</span><br>
-  <b>P. Deb</b>, L. Bharadwaj Baru, K. Dadi, R. S. Bapi<br>
-  <em>BrainLes 2023, MICCAI Workshop</em> &nbsp;/&nbsp; <a href="https://doi.org/10.1007/978-3-031-55529-7_6">paper</a>
-</div>
-
+  <footer class="footer">
+    © <span id="year">2026</span> Prantik Deb
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
