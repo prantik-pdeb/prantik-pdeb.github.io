@@ -17,9 +17,9 @@ p{margin:0 0 12px}
 /* Photo: give the full image; the frame crops it.
    --zoom: 1 = whole image, higher = closer.
    --x / --y: where the zoom centres (your face). */
-.photo{width:220px;height:220px;border-radius:30%;overflow:hidden;flex:none;
+.photo{width:220px;height:220px;border-radius:50%;overflow:hidden;flex:none;
   --zoom:1.25;--x:43%;--y:28%}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;
+.photo img{width:100%;height:80%;object-fit:cover;display:block;
   transform:scale(var(--zoom));transform-origin:var(--x) var(--y)}
 .links{text-align:center;margin-top:16px}
 .pub{margin-bottom:16px}
